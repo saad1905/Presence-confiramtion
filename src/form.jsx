@@ -2,7 +2,6 @@ import {send} from './send.js'
 import React, {useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import header from './assets/entete.webp'
-import footer from './assets/pied.webp'
 
 const fields = [
   ['family', 'الاسم العائلي', 'أدخل اسمك العائلي', 'family-name', 80, 'user'],
@@ -96,8 +95,25 @@ function Attendance() {
   </>
 }
 
+function LibraryFooter() {
+  return <footer>
+    <address>
+      <strong>المكتبة الوطنية للمملكة المغربية</strong>
+      <div>شارع ابن خلدون، ص.ب. 1003، أكدال، الرباط</div>
+      <div className="contacts">
+        <span>الهاتف <a href="tel:+212537272300" dir="ltr">+212 5 37 27 23 00</a></span>
+        <span>الفاكس <bdi dir="ltr">+212 5 37 77 74 30</bdi></span>
+      </div>
+      <div className="contacts" dir="ltr">
+        <a href="mailto:bnrm@bnrm.ma">bnrm@bnrm.ma</a>
+        <a href="https://www.bnrm.ma/" target="_blank" rel="noopener noreferrer">www.bnrm.ma</a>
+      </div>
+    </address>
+  </footer>
+}
+
 createRoot(document.getElementById('root')).render(<main>
   <header><img src={header} width="1980" height="552" alt="المملكة المغربية، وزارة الذكاء الاصطناعي والتحول الرقمي وإصلاح الإدارة، مديرية تنمية استعمال اللغة الأمازيغية"/></header>
   <Attendance/>
-  <footer><img src={footer} width="1980" height="201" alt="شارع الحاج أحمد الشرقاوي، ص.ب 1076، الحي الإداري، أكدال، الرباط. الهاتف 0537679981، الفاكس 0537776617"/></footer>
+  <LibraryFooter/>
 </main>)

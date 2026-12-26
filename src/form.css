@@ -42,21 +42,30 @@ button:active{background:#eab300}
 button:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 button:disabled{opacity:.7;cursor:wait}
 small,[role=alert]{color:#a13124;display:block;font-size:14px;font-weight:600;margin-top:5px}
-footer{margin:30px auto 0}
+footer{margin:26px auto 0;border-top:1px solid var(--yellow);padding-top:13px;text-align:center}
+footer address{font-style:normal;font-size:14px;line-height:1.75;color:#383838}
+footer strong{display:block;color:var(--ink);font-size:16px;font-weight:800}
+.contacts{display:flex;justify-content:center;flex-wrap:wrap;gap:0 24px;font-size:13px;font-weight:600}
+.contacts span{white-space:nowrap}
+.contacts a{color:var(--ink);text-decoration:underline;text-decoration-color:#d9a900;text-underline-offset:3px}
+.contacts a:hover{text-decoration-color:currentColor}
+.contacts a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .success{padding:75px 0;text-align:center;outline:none}
 .success svg{color:var(--ink);width:68px;height:68px;margin-bottom:16px}
 .success svg circle{fill:var(--yellow);stroke:var(--yellow)}
 @media(max-width:640px){
   #root{padding:16px 10px}
   main{padding:22px 20px 17px;border-radius:15px}
-  header img,footer img{width:calc(100% + 12px);margin-inline:-6px}
+  header img{width:calc(100% + 12px);margin-inline:-6px}
   h1{font-size:27px;gap:11px}
   .intro h1:before,.intro h1:after{width:45px}
   .intro{margin:17px 0 19px}
   .intro p{font-size:14px}
   fieldset{gap:12px}
   label{margin-bottom:4px}
-  footer{margin-top:24px}
+  footer{margin-top:21px}
+  footer address{font-size:13px}
+  .contacts{column-gap:16px}
 }
 @media(max-width:520px){fieldset{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){main{padding-inline:14px}.intro p{font-size:13px}h1{font-size:24px}}
