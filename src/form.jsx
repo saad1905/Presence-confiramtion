@@ -7,7 +7,7 @@ const fields = [
   ['family', 'الاسم العائلي', 'أدخل اسمك العائلي', 'family-name', 80, 'user'],
   ['given', 'الاسم الشخصي', 'أدخل اسمك الشخصي', 'given-name', 80, 'user'],
   ['office', 'الإدارة', 'اسم الإدارة أو المؤسسة', 'organization', 180, 'office'],
-  ['position', 'الصفة', 'المنصب أو الصفة المهنية', 'organization-title', 140, 'work']
+  ['position', 'الصفة', 'المنصب أو الصفة', 'organization-title', 140, 'work']
 ]
 const icons = {
   user: <><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5a7.5 5 0 0 1 15 0V21"/></>,
@@ -63,7 +63,7 @@ function Attendance() {
     }
   }
   if (state === 'done') return <section tabIndex="-1" ref={done} className="success" role="status">
-    <Icon name="confirm"/><h1>تم تسجيل حضوركم بنجاح</h1><p>شكراً لمشاركتكم.</p>
+    <Icon name="confirm"/><h1>تم تسجيل حضوركم بنجاح</h1><p>شكرًا لمشاركتكم.</p>
   </section>
   return <>
     <div className="intro">
@@ -97,8 +97,9 @@ function Attendance() {
 
 function LibraryFooter() {
   return <footer>
+    <time dateTime="2027-01-13">يوم الأربعاء 13 يناير 2027</time>
     <address>
-      <strong>المكتبة الوطنية للمملكة المغربية</strong>
+      <strong>بالمكتبة الوطنية للمملكة المغربية</strong>
       <div>شارع ابن خلدون، ص.ب. 1003، أكدال، الرباط</div>
       <div className="contacts">
         <span>الهاتف <a href="tel:+212537272300" dir="ltr">+212 5 37 27 23 00</a></span>
@@ -113,7 +114,13 @@ function LibraryFooter() {
 }
 
 createRoot(document.getElementById('root')).render(<main>
-  <header><img src={header} width="1980" height="552" alt="المملكة المغربية، وزارة الذكاء الاصطناعي والتحول الرقمي وإصلاح الإدارة، مديرية تنمية استعمال اللغة الأمازيغية"/></header>
+  <header>
+    <img src={header} width="1980" height="552" alt="المملكة المغربية، وزارة الذكاء الاصطناعي والتحول الرقمي وإصلاح الإدارة، مديرية تنمية استعمال اللغة الأمازيغية"/>
+    <p className="event">
+      تنظيم يوم دراسي بمناسبة <span>رأس السنة</span> الأمازيغية 2977 حول موضوع:{' '}
+      <strong>"الأمازيغية: من التكريس الدستوري إلى التفعيل المؤسساتي".</strong>
+    </p>
+  </header>
   <Attendance/>
   <LibraryFooter/>
 </main>)
