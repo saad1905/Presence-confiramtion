@@ -98,18 +98,7 @@ function Attendance() {
 function LibraryFooter() {
   return <footer>
     <time dateTime="2027-01-13">يوم الأربعاء 13 يناير 2027</time>
-    <address>
-      <strong>بالمكتبة الوطنية للمملكة المغربية</strong>
-      <div>شارع ابن خلدون، ص.ب. 1003، أكدال، الرباط</div>
-      <div className="contacts">
-        <span>الهاتف <a href="tel:+212537272300" dir="ltr">+212 5 37 27 23 00</a></span>
-        <span>الفاكس <bdi dir="ltr">+212 5 37 77 74 30</bdi></span>
-      </div>
-      <div className="contacts" dir="ltr">
-        <a href="mailto:bnrm@bnrm.ma">bnrm@bnrm.ma</a>
-        <a href="https://www.bnrm.ma/" target="_blank" rel="noopener noreferrer">www.bnrm.ma</a>
-      </div>
-    </address>
+    <strong>المكتبة الوطنية للمملكة المغربية</strong>
   </footer>
 }
 
