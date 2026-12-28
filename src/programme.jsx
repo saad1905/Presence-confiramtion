@@ -1,18 +1,28 @@
 import React from 'react'
 import {createRoot} from 'react-dom/client'
-import {EventPage, Icon} from './Event.jsx'
+import {EventPage} from './Event.jsx'
 import './programme.css'
 
 const documents = PROGRAMME_PDFS
 
+function Booklet({tifinagh}) {
+  return <span className="booklet" aria-hidden="true">
+    <span className="booklet-cover">
+      <span className={tifinagh ? 'yaz' : 'ayn'}>{tifinagh ? 'ⵣ' : 'ع'}</span>
+    </span>
+  </span>
+}
+
 function Edition({href, label, tifinagh}) {
   const content = <>
-    <span className="letter" aria-hidden="true">{tifinagh ? 'ⵣ' : 'ع'}</span>
-    <span className="edition-name">
-      <strong>{label}</strong>
-      <span className="edition-script" dir="ltr">PDF</span>
-    </span>
-    {href ? <Icon name="arrow"/> : <span className="soon">قريبًا</span>}
+    <Booklet tifinagh={tifinagh}/>
+    <strong>{label}</strong>
+    {href ? <span className="open-pdf">
+      <span>فتح <bdi>PDF</bdi></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M18 18 6 6m0 12V6h12"/>
+      </svg>
+    </span> : <span className="open-pdf">قريبًا</span>}
   </>
   return href
     ? <a className="edition" href={href} type="application/pdf" rel="noreferrer" hrefLang={tifinagh ? 'zgh-Tfng' : 'ar'}>{content}</a>
