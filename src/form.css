@@ -17,7 +17,6 @@ body{margin:0;background:var(--paper)}
 #root:after{background:linear-gradient(90deg,transparent,var(--paper) 38% 62%,transparent)}
 main{width:min(100%,674px);padding:30px 54px 22px;border:1px solid #e8e3d7;border-radius:20px;background:white;box-shadow:0 14px 48px #392b0911,0 3px 8px #00000005}
 img{display:block;width:100%;height:auto;margin:auto}
-header img{width:95%}
 .event{margin:22px auto 0;color:var(--ink);text-align:center;text-wrap:balance;font-size:17px;font-weight:600;line-height:1.7}
 .event span{white-space:nowrap}
 .event strong{display:block;margin-top:3px;font-size:19px;font-weight:800}
