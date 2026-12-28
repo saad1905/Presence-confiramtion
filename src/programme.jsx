@@ -10,10 +10,7 @@ function Edition({href, label, tifinagh}) {
     <span className="letter" aria-hidden="true">{tifinagh ? 'ⵣ' : 'ع'}</span>
     <span className="edition-name">
       <strong>{label}</strong>
-      <span className="edition-script" dir="ltr">
-        {tifinagh && <span lang="zgh-Tfng">ⵜⴰⵎⴰⵣⵉⵖⵜ</span>}
-        <span>PDF</span>
-      </span>
+      <span className="edition-script" dir="ltr">PDF</span>
     </span>
     {href ? <Icon name="arrow"/> : <span className="soon">قريبًا</span>}
   </>
@@ -32,7 +29,7 @@ function Programme() {
     </div>
     <div className="editions">
       <Edition label="النسخة العربية" href={documents.ar}/>
-      <Edition label="النسخة الأمازيغية بتيفيناغ" href={documents.tif} tifinagh/>
+      <Edition label="النسخة الأمازيغية" href={documents.tif} tifinagh/>
     </div>
   </EventPage>
 }

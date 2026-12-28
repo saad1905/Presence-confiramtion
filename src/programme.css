@@ -14,11 +14,10 @@ a.edition:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   border-radius:10px;background:white;font-size:29px;line-height:1;font-weight:750;
 }
 .edition:disabled .letter{background:var(--yellow)}
-.edition:last-child .letter,.edition-script [lang]{font-family:'Noto Sans Tifinagh',sans-serif;font-weight:400}
+.edition:last-child .letter{font-family:'Noto Sans Tifinagh',sans-serif;font-weight:400}
 .edition-name{flex:1;min-width:0}
 .edition-name strong{font-weight:750}
-.edition-script{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:13px;line-height:1.55;color:#403609}
-.edition-script [lang]{border-right:1px solid #9d8952;padding-right:10px;font-size:12px}
+.edition-script{display:block;text-align:right;font-size:13px;line-height:1.55;color:#403609}
 .soon{font-size:14px;font-weight:600;color:#745704}
 .edition svg{flex:none;width:24px;height:24px}
 @media(max-width:540px){
