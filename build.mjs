@@ -1,8 +1,8 @@
 import {build} from 'esbuild'
 import {mkdir, writeFile} from 'node:fs/promises'
 
-function pdfLink(name) {
-  const value = process.env[name]?.trim()
+function pdfLink(name, defaultUrl) {
+  const value = (process.env[name] ?? defaultUrl).trim()
   if (!value) return null
   const url = new URL(value)
   if (url.protocol !== 'https:' || url.username || url.password ||
@@ -12,8 +12,8 @@ function pdfLink(name) {
   return url.href
 }
 const documents = {
-  ar: pdfLink('PROGRAMME_AR_URL'),
-  tif: pdfLink('PROGRAMME_TIF_URL')
+  ar: pdfLink('PROGRAMME_AR_URL', 'https://ddula-programme-2977.s3.eu-west-2.amazonaws.com/DDULA-Programme-Journee-Etude-13-01-2027-AR.pdf'),
+  tif: pdfLink('PROGRAMME_TIF_URL', 'https://ddula-programme-2977.s3.eu-west-2.amazonaws.com/DDULA-Programme-Journee-Etude-13-01-2027-TIF.pdf')
 }
 if (documents.ar && documents.ar === documents.tif) throw new Error('Utilisez deux liens PDF distincts.')
 

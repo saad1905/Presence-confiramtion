@@ -18,11 +18,11 @@ La fonction `send` de `src/send.js` appelle l’URL publique Google en POST. Le 
 ## Programme du jour
 
 Le QR du programme ouvre `/programme/`. Le QR de présence continue d’ouvrir `/`.
-Dans Render, ouvrez **Environment** sur le site statique et ajoutez les deux variables publiques suivantes.
+Les deux liens publics S3 sont définis dans `build.mjs`. Pour les remplacer sans modifier le code, ouvrez **Environment** dans Render et définissez la variable de la version concernée.
 
 - `PROGRAMME_AR_URL` pour le PDF arabe
 - `PROGRAMME_TIF_URL` pour le PDF en tifinagh
 
-Utilisez les adresses HTTPS permanentes des fichiers, accessibles sans compte. Ces adresses seront visibles dans la page publique. N’utilisez aucune clé AWS ni URL présignée temporaire. Enregistrez et relancez la compilation du site. Chaque bouton sans URL reste désactivé avec la mention « قريبًا ».
+Utilisez les adresses HTTPS permanentes des fichiers, accessibles sans compte. Ces adresses seront visibles dans la page publique. N’utilisez aucune clé AWS ni URL présignée temporaire. Enregistrez et relancez la compilation du site. Une variable vide désactive le bouton correspondant avec la mention « قريبًا ». Supprimer la variable rétablit le lien S3 par défaut.
 
 Pour actualiser le programme, remplacez les fichiers aux mêmes adresses ou modifiez les variables et relancez la compilation. L’adresse du QR reste la même.
