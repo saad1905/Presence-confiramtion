@@ -4,12 +4,14 @@ import {createRoot} from 'react-dom/client'
 import header from './assets/entete.webp'
 
 const fields = [
-  ['family', 'الاسم العائلي', 'أدخل اسمك العائلي', 'family-name', 80, 'user'],
-  ['given', 'الاسم الشخصي', 'أدخل اسمك الشخصي', 'given-name', 80, 'user'],
+  ['family', 'الإسم العائلي', 'أدخل اسمك العائلي', 'family-name', 80, 'user'],
+  ['given', 'الإسم الشخصي', 'أدخل اسمك الشخصي', 'given-name', 80, 'user'],
   ['office', 'الإدارة', 'اسم الإدارة أو المؤسسة', 'organization', 180, 'office'],
   ['position', 'الصفة', 'المنصب أو الصفة', 'organization-title', 140, 'work']
 ]
 const icons = {
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></>,
+  pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>,
   user: <><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5a7.5 5 0 0 1 15 0V21"/></>,
   office: <path d="m2 8 10-5.5L22 8H2Zm1 13h18M4 18h16M6 11v7m6-7v7m6-7v7"/>,
   work: <><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 5 20 0m-10 1v3"/></>,
@@ -97,8 +99,8 @@ function Attendance() {
 
 function LibraryFooter() {
   return <footer>
-    <time dateTime="2027-01-13">يوم الأربعاء 13 يناير 2027</time>
-    <strong>المكتبة الوطنية للمملكة المغربية</strong>
+    <time dateTime="2027-01-13"><Icon name="calendar"/>يوم الأربعاء 13 يناير 2027</time>
+    <strong><Icon name="pin"/>المكتبة الوطنية للمملكة المغربية</strong>
   </footer>
 }
 
