@@ -6,7 +6,7 @@ import header from './assets/entete.webp'
 const fields = [
   ['family', 'الإسم العائلي', 'أدخل اسمك العائلي', 'family-name', 80, 'user'],
   ['given', 'الإسم الشخصي', 'أدخل اسمك الشخصي', 'given-name', 80, 'user'],
-  ['office', 'الإدارة', 'اسم الإدارة أو المؤسسة', 'organization', 180, 'office'],
+  ['office', 'المؤسسة', 'اسم المؤسسة', 'organization', 180, 'office'],
   ['position', 'الصفة', 'المنصب أو الصفة', 'organization-title', 140, 'work']
 ]
 const icons = {
