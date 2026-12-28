@@ -1,0 +1,31 @@
+@import "@fontsource/noto-sans-tifinagh/tifinagh-400.css";
+.editions{display:grid;gap:13px;margin:24px auto}
+.edition{
+  display:flex;align-items:center;gap:16px;justify-content:flex-start;
+  width:100%;padding:15px 20px;border-radius:12px;border:1px solid #ebbd18;
+  text-decoration:none;text-align:start;background:var(--yellow);color:var(--ink);
+  font-size:18px;line-height:1.55;font-weight:600;transition:background-color .15s;
+}
+.edition:disabled{background:#fffbeb;opacity:1;color:var(--ink);border-color:#e8d9ad;cursor:default}
+a.edition:hover{background:#f6be00}
+a.edition:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.letter{
+  display:grid;place-items:center;flex:none;width:50px;height:50px;
+  border-radius:10px;background:white;font-size:29px;line-height:1;font-weight:750;
+}
+.edition:disabled .letter{background:var(--yellow)}
+.edition:last-child .letter,.edition-script [lang]{font-family:'Noto Sans Tifinagh',sans-serif;font-weight:400}
+.edition-name{flex:1;min-width:0}
+.edition-name strong{font-weight:750}
+.edition-script{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:13px;line-height:1.55;color:#403609}
+.edition-script [lang]{border-right:1px solid #9d8952;padding-right:10px;font-size:12px}
+.soon{font-size:14px;font-weight:600;color:#745704}
+.edition svg{flex:none;width:24px;height:24px}
+@media(max-width:540px){
+  .editions{margin:18px auto;gap:11px}
+  .edition{font-size:16px;gap:10px;padding:13px 12px}
+  .letter{width:40px;height:40px;font-size:24px}
+  .intro h1{font-size:clamp(20px,6vw,26px);gap:8px}
+  .intro h1:before,.intro h1:after{width:30px}
+  .soon{font-size:13px}
+}

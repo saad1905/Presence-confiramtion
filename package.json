@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/cairo": "^6.0.0",
+    "@fontsource/noto-sans-tifinagh": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
