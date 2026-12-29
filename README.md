@@ -17,7 +17,7 @@ La fonction `send` de `src/send.js` appelle l’URL publique Google en POST. Le 
 
 ## Programme du jour
 
-Le QR du programme ouvre `/programme/`. Le QR de présence continue d’ouvrir `/`.
+Le QR de présence ouvre toujours `/`. L’accueil propose d’abord la confirmation de présence (`/presence/`), puis le programme (`/programme/`). Le QR dédié au programme reste utilisable directement.
 Les deux liens publics S3 sont définis dans `build.mjs`. Pour les remplacer sans modifier le code, ouvrez **Environment** dans Render et définissez la variable de la version concernée.
 
 - `PROGRAMME_AR_URL` pour le PDF arabe
