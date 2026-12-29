@@ -47,6 +47,8 @@ small,[role=alert]{color:#a13124;display:block;font-size:14px;font-weight:600;ma
 .back-home svg{width:18px}
 .back-home:hover{text-decoration-color:currentColor}
 .success{padding:54px var(--gutter);text-align:center;outline:none}
+.success h1:not(.event){display:block;font-size:clamp(18px,5.8vw,32px)}
+.success h1 span{display:inline-block}
 .success svg{color:var(--ink);width:68px;height:68px;margin-bottom:16px}
 .success svg circle{fill:var(--yellow);stroke:var(--yellow)}
 @media (min-width:741px) and (max-height:850px){
@@ -69,4 +71,4 @@ small,[role=alert]{color:#a13124;display:block;font-size:14px;font-weight:600;ma
   .attendance-intro h1:not(.event){font-size:clamp(18px,5.8vw,32px);gap:2vw}
   .attendance-intro h1:before,.attendance-intro h1:after{width:7vw}
 }
-@media(max-width:360px){form{padding:12px}.intro p{font-size:13px}}
+@media(max-width:360px){form{padding:12px}.intro p{font-size:13px}form button{font-size:16px;gap:8px}}

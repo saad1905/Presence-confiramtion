@@ -53,7 +53,7 @@ function Attendance() {
     }
   }
   if (state === 'done') return <section tabIndex="-1" ref={done} className="success" role="status">
-    <Icon name="confirm"/><h1>تم تسجيل حضوركم بنجاح</h1><p>شكرًا لمشاركتكم.</p>
+    <Icon name="confirm"/><h1>تم تسجيل <span>حضوركم / مشاركتكم بنجاح</span></h1><p>شكرًا لمشاركتكم.</p>
   </section>
   return <>
     <div className="intro attendance-intro">
@@ -78,9 +78,9 @@ function Attendance() {
             aria-describedby={errors.confirmed?'check-error':undefined}/>أؤكد حضوري</label>
           {errors.confirmed && <small id="check-error">{errors.confirmed}</small>}
         </div>
-        <button type="submit">{state === 'sending' ? 'جارٍ التسجيل…' : <>تسجيل الحضور <Icon name="arrow"/></>}</button>
+        <button type="submit">{state === 'sending' ? 'جارٍ التسجيل…' : <>تسجيل الحضور / المشاركة <Icon name="arrow"/></>}</button>
       </fieldset>
-      {state === 'failed' && <p role="alert">تعذّر التحقق من تسجيل حضوركم. يرجى التحقق من الاتصال وإعادة المحاولة.</p>}
+      {state === 'failed' && <p role="alert">تعذّر التحقق من تسجيل حضوركم / مشاركتكم. يرجى التحقق من الاتصال وإعادة المحاولة.</p>}
     </form>
   </>
 }
