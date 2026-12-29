@@ -1,4 +1,5 @@
 @import "@fontsource-variable/cairo/wght.css";
+@import "./banner.css";
 *{box-sizing:border-box}
 :root{
   --ink:#151515;
@@ -11,28 +12,26 @@
 }
 ::selection{background:#ffe692;color:var(--ink)}
 body{margin:0;background:var(--paper)}
-#root{display:grid;min-height:100svh;place-items:center;padding:32px 16px;position:relative;isolation:isolate}
+#root{display:grid;min-height:100svh;place-items:center;position:relative;isolation:isolate}
 #root:before,#root:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 #root:before{background:url('./assets/motif.svg') center top/128px;opacity:.25}
 #root:after{background:linear-gradient(90deg,transparent,var(--paper) 38% 62%,transparent)}
-main{width:min(100%,674px);padding:30px 54px 22px;border:1px solid #e8e3d7;border-radius:20px;background:white;box-shadow:0 14px 48px #392b0911,0 3px 8px #00000005}
-img{display:block;width:100%;height:auto;margin:auto}
-.event{display:block;margin:22px auto 0;color:var(--ink);text-align:center;text-wrap:balance;font-size:17px;font-weight:600;line-height:1.7}
-.event span{white-space:nowrap}
-.event strong{display:block;margin-top:3px;font-size:19px;font-weight:800}
-.intro{text-align:center;margin:15px 0 20px}
-h1{font-size:32px;font-weight:800;line-height:1.5;margin:0;display:flex;align-items:center;justify-content:center;gap:16px}
+main{border:1px solid #e8e3d7;border-radius:20px;background:white}
+img{display:block;height:auto}
+.intro{text-align:center;margin:24px var(--gutter) 20px}
+h1:not(.event){font-size:32px;font-weight:800;line-height:1.5;margin:0;display:flex;align-items:center;justify-content:center;gap:16px}
 .intro h1:before,.intro h1:after{content:"";width:70px;height:12px;background:url('./assets/detail.svg') center/100% 100% no-repeat}
 .intro h1:before{transform:scaleX(-1)}
-p{margin:4px 0 0;color:#555}
+.intro p,.success p{margin:3px 0 0;color:#555}
+form{margin-inline:var(--gutter);border:1px solid #e7dfc9;border-radius:16px;background:linear-gradient(#fffbef,white 70%);padding:20px 24px 24px}
 fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
 .office,.position,.check,button{grid-column:1/-1}
 label{display:block;font-weight:700;margin-bottom:6px}
 .input{position:relative}
-.input svg{color:#656565;position:absolute;right:15px;top:50%;transform:translateY(-50%);pointer-events:none}
+.input svg{color:#886709;position:absolute;right:15px;top:50%;transform:translateY(-50%);pointer-events:none}
 .input:focus-within svg{color:var(--ink)}
 input,button{font:inherit}
-input[type=text]{display:block;width:100%;font-size:16px;text-align:right;padding:9px 46px 9px 13px;height:49px;color:var(--ink);border:1px solid #c9c9c9;border-radius:9px;background:white}
+input[type=text]{display:block;width:100%;min-width:0;font-size:16px;text-align:right;padding:9px 46px 9px 13px;height:49px;color:var(--ink);border:1px solid #cdc7b8;border-radius:9px;background:white}
 input::placeholder{color:#707070;opacity:1;font-size:15px}
 input[type=text]:focus{outline:3px solid #ffca054d;border-color:var(--focus)}
 input[type=text][aria-invalid=true]{border-color:#ae2e20}
@@ -45,34 +44,25 @@ button:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--
 button:disabled{opacity:.7;cursor:wait}
 small,[role=alert]{color:#a13124;display:block;font-size:14px;font-weight:600;margin-top:5px}
 .back-home{display:flex;width:fit-content;align-items:center;gap:8px;margin:14px auto -6px;min-height:44px;color:var(--ink);font-weight:700;font-size:14px;text-decoration:underline;text-decoration-color:#d7ae28;text-underline-offset:5px}
-.back-home svg{transform:rotate(180deg);width:18px}
+.back-home svg{width:18px}
 .back-home:hover{text-decoration-color:currentColor}
-footer{
-  margin:20px auto 0;padding-top:13px;border-top:1px solid #eedda6;
-  display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
-  font-size:14px;line-height:1.5;color:#333;
-}
-footer time,footer strong{display:flex;align-items:center;gap:7px}
-footer time{font-weight:600}
-footer strong{font-weight:700}
-footer svg{width:17px;height:17px;flex:none;color:#997300;stroke-width:1.9}
-.success{padding:75px 0;text-align:center;outline:none}
+.success{padding:54px var(--gutter);text-align:center;outline:none}
 .success svg{color:var(--ink);width:68px;height:68px;margin-bottom:16px}
 .success svg circle{fill:var(--yellow);stroke:var(--yellow)}
+@media (min-width:741px) and (max-height:850px){
+  .intro{margin-block:14px}
+}
 @media(max-width:640px){
-  #root{padding:16px 10px}
-  main{padding:22px 20px 17px;border-radius:15px}
-  header img{width:calc(100% + 12px);margin-inline:-6px}
-  h1{font-size:27px;gap:11px}
-  .intro h1:before,.intro h1:after{width:45px}
-  .event{margin-top:16px;font-size:15px}
-  .event strong{font-size:17px}
-  .intro{margin:12px 0 16px}
-  .intro p{font-size:14px}
+  main{border-radius:15px}
+  form{padding:14px}
   fieldset{gap:12px}
   label{margin-bottom:4px}
-  footer{margin-top:16px;padding-top:10px;font-size:13px}
-  footer svg{width:15px;height:15px}
+}
+@media(max-width:560px){
+  .intro{margin:19px 8px 16px}
+  h1:not(.event){font-size:clamp(20px,6.4vw,27px);gap:9px}
+  .intro h1:before,.intro h1:after{width:32px}
+  .intro p{font-size:14px}
 }
 @media(max-width:520px){fieldset{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:360px){main{padding-inline:14px}.intro p{font-size:13px}h1{font-size:24px}}
+@media(max-width:360px){form{padding:12px}.intro p{font-size:13px}}

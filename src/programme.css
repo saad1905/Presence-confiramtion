@@ -1,8 +1,4 @@
-@import "./banner.css";
 @import "@fontsource/noto-sans-tifinagh/tifinagh-400.css";
-.intro{margin:24px var(--gutter) 20px}
-.intro h1{font-size:32px}
-.intro p{margin:3px 0 0;font-size:16px}
 .editions {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -96,7 +92,6 @@
 }
 
 @media (min-width:741px) and (max-height:850px) {
-  .intro{margin-block:14px}
   .booklet{font-size:.91px}
   .edition{padding-block:15px 12px}
   .edition strong{margin-block:10px}
@@ -105,10 +100,6 @@
   .edition strong{font-size:19px}
 }
 @media (max-width:560px) {
-  .intro{margin:19px 8px 16px}
-  .intro h1{font-size:clamp(20px,6.4vw,27px);gap:9px}
-  .intro h1::before,.intro h1::after{width:32px}
-  .intro p{font-size:14px}
   .editions{gap:12px}
   .edition{border-radius:13px;padding:17px 10px 10px}
   .edition strong{font-size:clamp(14px,4.2vw,19px);margin:12px 0 10px;text-align:center}
@@ -118,5 +109,4 @@
 @media (max-width:360px) {
   .editions{gap:8px}
   .edition{padding-inline:7px}
-  .intro p,footer{font-size:13px}
 }

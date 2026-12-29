@@ -1,4 +1,4 @@
-
+#root{padding:32px 16px}
 main {
   --gutter:clamp(22px,5vw,60px);
   width:min(100%,810px);
@@ -11,6 +11,11 @@ header img {
   margin:22px auto 20px;
 }
 .event {
+  display:block;
+  text-align:center;
+  text-wrap:balance;
+  font-weight:600;
+  line-height:1.7;
   position:relative;
   isolation:isolate;
   margin:0;
@@ -20,6 +25,7 @@ header img {
   font-size:16px;
   border-bottom:3px solid var(--yellow);
 }
+.event span{white-space:nowrap}
 .event::before,.event::after {
   content:"";
   position:absolute;
@@ -31,6 +37,7 @@ header img {
 }
 .event::after {left:auto;right:0;transform:scaleX(-1)}
 .event strong {
+  display:block;
   color:white;
   margin:7px auto 0;
   font-weight:750;
@@ -39,13 +46,22 @@ header img {
   max-width:20em;
 }
 footer {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  line-height:1.5;
+  color:#333;
   margin:24px var(--gutter) 0;
   padding:16px 0 22px;
-  border-color:#e8e1d1;
+  border-top:1px solid #e8e1d1;
   gap:5px;
   font-size:15px;
 }
-footer svg{color:#886709}
+footer time,footer strong{display:flex;align-items:center;gap:7px}
+footer time{font-weight:600}
+footer strong{font-weight:700}
+footer svg{width:17px;height:17px;flex:none;color:#886709;stroke-width:1.9}
 @media (min-width:741px) and (max-height:850px) {
   #root{padding-block:16px}
   header img{width:min(92%,560px);margin-block:15px}
@@ -55,6 +71,10 @@ footer svg{color:#886709}
 @media (max-width:740px) {
   .event{padding:20px 58px;font-size:15px}
   .event::before,.event::after{width:56px;background-size:58px auto}
+}
+@media (max-width:640px) {
+  #root{padding:16px 10px}
+  footer svg{width:15px;height:15px}
 }
 @media (max-width:560px) {
   #root{padding:14px 10px}
@@ -69,6 +89,7 @@ footer svg{color:#886709}
   .event,.booklet,.open-pdf{print-color-adjust:exact}
 }
 @media (max-width:360px) {
+  footer{font-size:13px}
   main{--gutter:10px}
   .event{padding-inline:20px}
   .event::before,.event::after{width:19px}

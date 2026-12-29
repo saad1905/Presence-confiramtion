@@ -33,7 +33,7 @@ export function EventPage({children, home = false}) {
       </Title>
     </header>
     {children}
-    {!home && <a className="back-home" href="/"><Icon name="arrow"/>العودة إلى الرئيسية</a>}
+    {!home && <a className="back-home" href="/">العودة إلى الصفحة الرئيسية<Icon name="arrow"/></a>}
     <LibraryFooter/>
   </main>
 }
