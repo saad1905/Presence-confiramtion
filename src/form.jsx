@@ -32,7 +32,7 @@ function Attendance() {
       if (!data[key]) issues[key] = 'يرجى إدخال ' + label
       else if (data[key].length > limit || !/[\p{L}\p{N}]/u.test(data[key])) issues[key] = 'يرجى التحقق من هذا الحقل'
     }
-    if (!data.confirmed) issues.confirmed = 'يرجى تأكيد الحضور قبل الإرسال'
+    if (!data.confirmed) issues.confirmed = 'يرجى تأكيد الحضور / المشاركة قبل الإرسال'
     setErrors(issues)
     const first = Object.keys(issues)[0]
     if (first) return form.elements[first].focus()
@@ -56,8 +56,8 @@ function Attendance() {
     <Icon name="confirm"/><h1>تم تسجيل حضوركم بنجاح</h1><p>شكرًا لمشاركتكم.</p>
   </section>
   return <>
-    <div className="intro">
-      <h1>تأكيد الحضور</h1>
+    <div className="intro attendance-intro">
+      <h1>تأكيد الحضور / المشاركة</h1>
       <p>يرجى ملء جميع الحقول أدناه لتأكيد حضوركم.</p>
     </div>
     <form onSubmit={submit} onChange={change} noValidate aria-busy={state === 'sending'}>

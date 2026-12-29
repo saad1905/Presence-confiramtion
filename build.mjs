@@ -35,6 +35,6 @@ function page(title,entry) {
 <script defer src="/${entry}.js"></script>
 </head><body><div id="root"></div><noscript>يرجى تفعيل جافاسكريبت لعرض الصفحة.</noscript></body></html>`
 }
-await writeFile('dist/index.html',page('تأكيد الحضور و البرنامج','home'))
-await writeFile('dist/presence/index.html',page('تأكيد الحضور','app'))
+await writeFile('dist/index.html',page('تأكيد الحضور / المشاركة والبرنامج','home'))
+await writeFile('dist/presence/index.html',page('تأكيد الحضور / المشاركة','app'))
 await writeFile('dist/programme/index.html',page('برنامج اليوم الدراسي','programme'))

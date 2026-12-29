@@ -65,4 +65,8 @@ small,[role=alert]{color:#a13124;display:block;font-size:14px;font-weight:600;ma
   .intro p{font-size:14px}
 }
 @media(max-width:520px){fieldset{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  .attendance-intro h1:not(.event){font-size:clamp(18px,5.8vw,32px);gap:2vw}
+  .attendance-intro h1:before,.attendance-intro h1:after{width:7vw}
+}
 @media(max-width:360px){form{padding:12px}.intro p{font-size:13px}}
