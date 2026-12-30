@@ -13,7 +13,7 @@ La compilation produit les fichiers HTML, CSS et JavaScript. Seul le dossier `di
 
 ## Enregistrement
 
-Le champ « المؤسسة » affiche les 28 intitulés au clic et filtre la liste pendant la saisie. Les noms arabes proviennent du tableau fourni et sont conservés dans `src/ministries.json`. La recherche ignore les voyelles brèves et les variantes de l’alif. Seul un intitulé exact de la liste est envoyé par le formulaire.
+Le champ « المؤسسة » affiche les 130 entrées du document Organismes_Maroc_2027, réparties en 17 rubriques dans `src/organizations.json`. Les cinq groupes parlementaires présents dans les deux chambres portent le nom de leur chambre pour distinguer leurs enregistrements. La recherche filtre les intitulés sans tenir compte des voyelles brèves, des variantes de l’alif ou de la casse des sigles. Seul un intitulé de la liste est envoyé par le formulaire.
 
 La personne indique son institution (`office`) et coche la case obligatoire de confirmation (`confirmed`) avant l’envoi. Pour conserver la compatibilité avec le script Google existant, les colonnes nom, prénom et fonction reçoivent la mention « غير مطلوب » (non requis).
 

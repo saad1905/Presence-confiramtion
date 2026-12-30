@@ -2,8 +2,7 @@ import {send} from './send.js'
 import React, {useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {EventPage, Icon} from './Event.jsx'
-import {MinistryField} from './MinistryField.jsx'
-import ministries from './ministries.json'
+import {OrganizationField, organizations} from './OrganizationField.jsx'
 
 function Attendance() {
   const [office, setOffice] = useState('')
@@ -25,7 +24,7 @@ function Attendance() {
     const confirmation = event.currentTarget.elements.confirmed
     const confirmed = confirmation.checked
     setMissingConfirmation(!confirmed)
-    if (!ministries.includes(office)) {
+    if (!organizations.includes(office)) {
       setError(office.trim() ? 'يرجى اختيار المؤسسة من الاقتراحات' : 'يرجى إدخال اسم المؤسسة')
       input.focus()
       return
@@ -56,7 +55,7 @@ function Attendance() {
     </div>
     <form onSubmit={submit} noValidate aria-busy={state === 'sending'}>
       <fieldset disabled={state === 'sending'}>
-        <MinistryField value={office} onChange={changeOffice} error={error}/>
+        <OrganizationField value={office} onChange={changeOffice} error={error}/>
         <div>
           <label className="confirmation">
             <input type="checkbox" name="confirmed" required aria-invalid={missingConfirmation}

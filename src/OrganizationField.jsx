@@ -1,14 +1,16 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {Icon} from './Event.jsx'
-import ministries from './ministries.json'
+import groups from './organizations.json'
 
 function normalize(text) {
-  return text.normalize('NFKD').replace(/[\p{M}ـ]/gu, '')
+  return text.normalize('NFKD').toLowerCase().replace(/[\p{M}ـ]/gu, '')
     .replace(/ة/g, 'ه').replace(/ى/g, 'ي')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 }
 
-const entries = ministries.map(name => ({name, key:normalize(name)}))
+const entries = groups.flatMap(({category, names}) =>
+  names.map(name => ({category, name, key:normalize(name)})))
+export const organizations = entries.map(entry => entry.name)
 
 function suggest(text) {
   const query = normalize(text)
@@ -18,19 +20,19 @@ function suggest(text) {
     .sort((a,b) => Number(b.key === query) - Number(a.key === query))
 }
 
-export function MinistryField({value, onChange, error}) {
+export function OrganizationField({value, onChange, error}) {
   const input = useRef(null)
   const list = useRef(null)
   const [mode, setMode] = useState('closed')
   const [active, setActive] = useState(-1)
   const results = mode === 'all' ? entries : mode === 'filter' ? suggest(value) : []
   const open = results.length > 0
-  const selected = mode === 'closed' && ministries.includes(value)
+  const selected = mode === 'closed' && organizations.includes(value)
 
   useEffect(() => {
     if (!open) return
     if (active < 0) list.current.scrollTop = 0
-    else list.current.children[active]?.scrollIntoView({block:'nearest'})
+    else list.current.querySelector('[aria-selected="true"]')?.scrollIntoView({block:'nearest'})
   }, [open, active, value, mode])
 
   // Garder les suggestions au-dessus du clavier virtuel sans masquer la saisie.
@@ -51,7 +53,7 @@ export function MinistryField({value, onChange, error}) {
 
   function show() {
     if (mode !== 'closed') return
-    const index = ministries.indexOf(value)
+    const index = organizations.indexOf(value)
     setMode(index >= 0 || !value.trim() ? 'all' : 'filter')
     if (index >= 0) {
       input.current.select()
@@ -93,13 +95,13 @@ export function MinistryField({value, onChange, error}) {
 
   return <div>
     <label htmlFor="office">المؤسسة</label>
-    <div className="ministry">
+    <div className="organization">
       <div className={'input' + (selected ? ' chosen' : '')}>
         <Icon name="office"/>
         <input ref={input} id="office" name="office" type="text" required autoComplete="off"
           role="combobox" aria-autocomplete="list" aria-expanded={open}
-          aria-controls={open ? 'ministries' : undefined}
-          aria-activedescendant={open && active >= 0 ? 'ministry-'+active : undefined}
+          aria-controls={open ? 'organizations' : undefined}
+          aria-activedescendant={open && active >= 0 ? 'organization-'+active : undefined}
           aria-invalid={!!error} aria-describedby={error ? 'office-error' : undefined}
           placeholder="اختر أو ابحث بالاسم" value={value}
           onClick={show}
@@ -120,11 +122,15 @@ export function MinistryField({value, onChange, error}) {
             input.current.focus()
           }}>×</button>}
       </div>
-      {open && <ul ref={list} id="ministries" role="listbox" aria-label="الوزارات والقطاعات المقترحة"
+      {open && <ul ref={list} id="organizations" role="listbox" aria-label="المؤسسات والهيئات المقترحة"
         onMouseDown={event => event.preventDefault()}>
-        {results.map(({name}, index) =>
-          <li key={name} role="option" id={'ministry-'+index} aria-selected={active === index}
-            onClick={() => {choose(name); input.current.blur()}}>{name}</li>)}
+        {results.map(({name, category}, index) =>
+          <React.Fragment key={name}>
+            {results === entries && category !== results[index - 1]?.category &&
+              <li className="category" role="presentation">{category}</li>}
+            <li role="option" id={'organization-'+index} aria-selected={active === index}
+              onClick={() => {choose(name); input.current.blur()}}>{name}</li>
+          </React.Fragment>)}
       </ul>}
     </div>
     {error && <small id="office-error" role="alert">{error}</small>}

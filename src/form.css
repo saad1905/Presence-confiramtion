@@ -27,19 +27,20 @@ form{margin-inline:var(--gutter);border:1px solid #e7dfc9;border-radius:16px;bac
 fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 label{display:block;font-weight:700;margin-bottom:6px}
 .input{position:relative}
-.ministry{position:relative}
-.ministry input[type=text]{padding-left:43px}
+.organization{position:relative}
+.organization input[type=text]{padding-left:43px}
 .dropdown-arrow{position:absolute;left:19px;top:calc(50% - 7px);width:10px;height:10px;border:solid #886709;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 .input:has(input[aria-expanded=true]) .dropdown-arrow{transform:translateY(5px) rotate(225deg)}
-.ministry .clear-office{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:40px;min-height:40px;padding:0;font:24px/1 Arial;color:#554b36;background:transparent}
-.ministry .clear-office:hover{background:#fff4cc}
+.organization .clear-office{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:40px;min-height:40px;padding:0;font:24px/1 Arial;color:#554b36;background:transparent}
+.organization .clear-office:hover{background:#fff4cc}
 .chosen-name{display:none}
 .chosen input:not(:focus){position:absolute;inset:0;opacity:0;height:100%}
 .chosen input:not(:focus)+.chosen-name{display:block;min-height:49px;border:1px solid #c3a957;border-radius:9px;background:#fff;padding:10px 46px 10px 43px;font-size:16px;line-height:1.65}
-#ministries{position:absolute;z-index:2;inset-inline:0;top:100%;margin:5px 0 0;padding:4px;list-style:none;background:white;border:1px solid #dac995;border-radius:10px;box-shadow:0 8px 25px #39290024;max-height:min(220px,36dvh);overflow-y:auto;overscroll-behavior:contain}
-#ministries li{padding:10px 12px;min-height:46px;font-size:15px;font-weight:600;border-radius:6px;cursor:pointer}
-#ministries li+li{border-top:1px solid #f0ecdf}
-#ministries li:hover,#ministries li[aria-selected=true]{background:#fff2c4;box-shadow:inset -3px 0 var(--yellow)}
+#organizations{position:absolute;z-index:2;inset-inline:0;top:100%;margin:5px 0 0;padding:4px;list-style:none;background:white;border:1px solid #dac995;border-radius:10px;box-shadow:0 8px 25px #39290024;max-height:min(220px,36dvh);overflow-y:auto;overscroll-behavior:contain}
+#organizations .category{padding:7px 12px;font-size:13px;font-weight:800;background:#faf5e6;color:#634c0c;border-radius:5px}
+#organizations [role=option]{padding:10px 12px;min-height:46px;font-size:15px;font-weight:600;border-radius:6px;cursor:pointer}
+#organizations [role=option]+[role=option]{border-top:1px solid #f0ecdf}
+#organizations [role=option]:hover,#organizations [aria-selected=true]{background:#fff2c4;box-shadow:inset -3px 0 var(--yellow)}
 .attendance-intro p{text-wrap:balance}
 .input svg{color:#886709;position:absolute;right:15px;top:50%;transform:translateY(-50%);pointer-events:none}
 .input:focus-within svg{color:var(--ink)}
