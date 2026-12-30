@@ -13,6 +13,8 @@ La compilation produit les fichiers HTML, CSS et JavaScript. Seul le dossier `di
 
 ## Enregistrement
 
+Seule l’institution (`office`) est demandée. Le clic sur le bouton d’enregistrement confirme la participation. Pour conserver la compatibilité avec le script Google existant, les colonnes nom, prénom et fonction reçoivent la mention « غير مطلوب » (non requis).
+
 La fonction `send` de `src/send.js` appelle l’URL publique Google en POST. Le traitement de la feuille reste dans Apps Script. Il attend les champs `family`, `given`, `office`, `position`, `confirmed` et `id`, puis renvoie un JSON contenant `ok` et le même `id` après enregistrement. L’adresse de la feuille et les identifiants privés restent en dehors du dépôt.
 
 ## Programme du jour
