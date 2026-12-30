@@ -12,22 +12,26 @@ const entries = ministries.map(name => ({name, key:normalize(name)}))
 
 function suggest(text) {
   const query = normalize(text)
-  if (!query) return []
+  if (!query) return text.trim() ? [] : entries
   const words = query.split(' ')
   return entries.filter(({key}) => words.every(word => key.includes(word)))
     .sort((a,b) => Number(b.key === query) - Number(a.key === query))
-    .slice(0, 5)
 }
 
 export function MinistryField({value, onChange, error}) {
   const input = useRef(null)
   const list = useRef(null)
-  const [editing, setEditing] = useState(false)
+  const [mode, setMode] = useState('closed')
   const [active, setActive] = useState(-1)
-  const searching = editing && !!value.trim()
-  const results = searching ? suggest(value) : []
+  const results = mode === 'all' ? entries : mode === 'filter' ? suggest(value) : []
   const open = results.length > 0
-  const selected = !editing && ministries.includes(value)
+  const selected = mode === 'closed' && ministries.includes(value)
+
+  useEffect(() => {
+    if (!open) return
+    if (active < 0) list.current.scrollTop = 0
+    else list.current.children[active]?.scrollIntoView({block:'nearest'})
+  }, [open, active, value, mode])
 
   // Garder les suggestions au-dessus du clavier virtuel sans masquer la saisie.
   useEffect(() => {
@@ -45,8 +49,17 @@ export function MinistryField({value, onChange, error}) {
     return () => viewport?.removeEventListener('resize', reveal)
   }, [open])
 
+  function show() {
+    if (mode !== 'closed') return
+    const index = ministries.indexOf(value)
+    setMode(index >= 0 || !value.trim() ? 'all' : 'filter')
+    if (index >= 0) {
+      input.current.select()
+      setActive(index)
+    }
+  }
   function close() {
-    setEditing(false)
+    setMode('closed')
     setActive(-1)
   }
   function choose(name) {
@@ -55,21 +68,26 @@ export function MinistryField({value, onChange, error}) {
   }
   function keyDown(event) {
     if (event.nativeEvent.isComposing) return
-    if (event.key === 'Escape' && searching) {
+    if (event.key === 'Escape' && mode !== 'closed') {
       event.preventDefault()
       close()
+      return
+    }
+    if (!open && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+      event.preventDefault()
+      show()
+      return
     }
     if (!open) return
     if (event.key === 'Enter') {
       event.preventDefault()
-      choose(results[Math.max(0, active)].name)
+      if (active >= 0 || value.trim()) choose(results[Math.max(0, active)].name)
     }
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
       const next = event.key === 'ArrowDown' ? (active + 1) % results.length
         : active <= 0 ? results.length - 1 : active - 1
       setActive(next)
-      document.getElementById('ministry-'+next).scrollIntoView({block:'nearest'})
     }
   }
 
@@ -83,17 +101,24 @@ export function MinistryField({value, onChange, error}) {
           aria-controls={open ? 'ministries' : undefined}
           aria-activedescendant={open && active >= 0 ? 'ministry-'+active : undefined}
           aria-invalid={!!error} aria-describedby={error ? 'office-error' : undefined}
-          placeholder="ابحث باسم الوزارة أو القطاع" value={value}
+          placeholder="اختر أو ابحث بالاسم" value={value}
+          onClick={show}
           onChange={event => {
             onChange(event.target.value)
-            setEditing(true)
+            setMode('filter')
             setActive(-1)
           }}
           onKeyDown={keyDown} onBlur={close}/>
         {selected && <span aria-hidden="true" className="chosen-name">{value}</span>}
+        {!value && <span className="dropdown-arrow" aria-hidden="true"/>}
         {value && <button type="button" aria-label="مسح اسم المؤسسة" className="clear-office"
           onMouseDown={event => event.preventDefault()}
-          onClick={() => {choose(''); input.current.focus()}}>×</button>}
+          onClick={() => {
+            onChange('')
+            setMode('all')
+            setActive(-1)
+            input.current.focus()
+          }}>×</button>}
       </div>
       {open && <ul ref={list} id="ministries" role="listbox" aria-label="الوزارات والقطاعات المقترحة"
         onMouseDown={event => event.preventDefault()}>
@@ -102,7 +127,6 @@ export function MinistryField({value, onChange, error}) {
             onClick={() => {choose(name); input.current.blur()}}>{name}</li>)}
       </ul>}
     </div>
-    {searching && !open && <small role="status">لا توجد نتائج. جرّب كلمة أخرى.</small>}
     {error && <small id="office-error" role="alert">{error}</small>}
   </div>
 }

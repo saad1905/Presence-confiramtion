@@ -52,7 +52,7 @@ function Attendance() {
   return <>
     <div className="intro attendance-intro">
       <h1>تأكيد الحضور / المشاركة</h1>
-      <p>اكتب جزءًا من اسم المؤسسة ثم اخترها من الاقتراحات.</p>
+      <p>اختر المؤسسة من القائمة أو ابحث عنها بالاسم.</p>
     </div>
     <form onSubmit={submit} noValidate aria-busy={state === 'sending'}>
       <fieldset disabled={state === 'sending'}>
