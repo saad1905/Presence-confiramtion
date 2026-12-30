@@ -2,19 +2,20 @@ import {send} from './send.js'
 import React, {useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {EventPage, Icon} from './Event.jsx'
-
-const officeLimit = 180
+import {MinistryField} from './MinistryField.jsx'
+import ministries from './ministries.json'
 
 function Attendance() {
+  const [office, setOffice] = useState('')
   const [error, setError] = useState('')
   const [missingConfirmation, setMissingConfirmation] = useState(false)
   const [state, setState] = useState('ready')
   const request = useRef(null)
   const pending = useRef(false)
   const done = useRef(null)
-  function change(event) {
-    if (event.target.name === 'office') setError('')
-    if (event.target.name === 'confirmed') setMissingConfirmation(false)
+  function changeOffice(value) {
+    setOffice(value)
+    setError('')
     if (state === 'failed') setState('ready')
   }
   async function submit(event) {
@@ -24,9 +25,8 @@ function Attendance() {
     const confirmation = event.currentTarget.elements.confirmed
     const confirmed = confirmation.checked
     setMissingConfirmation(!confirmed)
-    const office = input.value.trim()
-    if (!office || office.length > officeLimit || !/[\p{L}\p{N}]/u.test(office)) {
-      setError(office ? 'يرجى التحقق من اسم المؤسسة' : 'يرجى إدخال اسم المؤسسة')
+    if (!ministries.includes(office)) {
+      setError(office.trim() ? 'يرجى اختيار المؤسسة من الاقتراحات' : 'يرجى إدخال اسم المؤسسة')
       input.focus()
       return
     }
@@ -52,23 +52,15 @@ function Attendance() {
   return <>
     <div className="intro attendance-intro">
       <h1>تأكيد الحضور / المشاركة</h1>
-      <p>يرجى إدخال اسم المؤسسة وتأكيد الحضور.</p>
+      <p>اكتب جزءًا من اسم المؤسسة ثم اخترها من الاقتراحات.</p>
     </div>
-    <form onSubmit={submit} onChange={change} noValidate aria-busy={state === 'sending'}>
+    <form onSubmit={submit} noValidate aria-busy={state === 'sending'}>
       <fieldset disabled={state === 'sending'}>
-        <div>
-          <label htmlFor="office">المؤسسة</label>
-          <div className="input">
-            <Icon name="office"/>
-            <input type="text" id="office" name="office" autoComplete="organization" maxLength={officeLimit}
-              placeholder="اسم المؤسسة" required dir="auto" aria-invalid={!!error}
-              aria-describedby={error ? 'office-error' : undefined}/>
-          </div>
-          {error && <small id="office-error" role="alert">{error}</small>}
-        </div>
+        <MinistryField value={office} onChange={changeOffice} error={error}/>
         <div>
           <label className="confirmation">
             <input type="checkbox" name="confirmed" required aria-invalid={missingConfirmation}
+              onChange={() => {setMissingConfirmation(false); if (state === 'failed') setState('ready')}}
               aria-describedby={missingConfirmation ? 'confirmation-error' : undefined}/>
             أؤكد حضوري
           </label>

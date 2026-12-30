@@ -13,6 +13,8 @@ La compilation produit les fichiers HTML, CSS et JavaScript. Seul le dossier `di
 
 ## Enregistrement
 
+Le champ « المؤسسة » propose jusqu’à cinq intitulés après saisie. Les 28 noms arabes proviennent du tableau fourni et sont conservés dans `src/ministries.json`. La recherche ignore les voyelles brèves et les variantes de l’alif. Seul un intitulé exact de la liste est envoyé par le formulaire.
+
 La personne indique son institution (`office`) et coche la case obligatoire de confirmation (`confirmed`) avant l’envoi. Pour conserver la compatibilité avec le script Google existant, les colonnes nom, prénom et fonction reçoivent la mention « غير مطلوب » (non requis).
 
 La fonction `send` de `src/send.js` appelle l’URL publique Google en POST. Le traitement de la feuille reste dans Apps Script. Il attend les champs `family`, `given`, `office`, `position`, `confirmed` et `id`, puis renvoie un JSON contenant `ok` et le même `id` après enregistrement. L’adresse de la feuille et les identifiants privés restent en dehors du dépôt.
