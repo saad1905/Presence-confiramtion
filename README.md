@@ -19,6 +19,8 @@ La personne indique son institution (`office`) et coche la case obligatoire de c
 
 La fonction `send` de `src/send.js` appelle l’URL publique Google en POST. Le traitement de la feuille reste dans Apps Script. Il attend les champs `family`, `given`, `office`, `position`, `confirmed` et `id`, puis renvoie un JSON contenant `ok` et le même `id` après enregistrement. L’adresse de la feuille et les identifiants privés restent en dehors du dépôt.
 
+Pour les deux derniers choix, `src/category-keywords.json` regroupe les mots de recherche par ligne du document. Les mots saisis doivent correspondre à une même ligne. Seul le titre de la catégorie est proposé et transmis pour ces entrées. Les mots-clés sont publics dans le site statique. Ne pas y inclure de données personnelles.
+
 ## Programme du jour
 
 Le QR de présence ouvre toujours `/`. L’accueil propose d’abord la confirmation de présence (`/presence/`), puis le programme (`/programme/`). Le QR dédié au programme reste utilisable directement.

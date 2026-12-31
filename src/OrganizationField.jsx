@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {Icon} from './Event.jsx'
 import groups from './organizations.json'
+import keywords from './category-keywords.json'
 
 function normalize(text) {
   return text.normalize('NFKD').toLowerCase().replace(/[\p{M}ـ]/gu, '')
@@ -9,15 +10,18 @@ function normalize(text) {
 }
 
 const entries = groups.flatMap(({category, names}) =>
-  names.map(name => ({category, name, key:normalize(name)})))
+  names.map(name => ({category, name, key:normalize(name), aliases:keywords[name]?.map(normalize)})))
 export const organizations = entries.map(entry => entry.name)
 
 function suggest(text) {
   const query = normalize(text)
   if (!query) return text.trim() ? [] : entries
   const words = query.split(' ')
-  return entries.filter(({key}) => words.every(word => key.includes(word)))
-    .sort((a,b) => Number(b.key === query) - Number(a.key === query))
+  const matches = key => words.every(word => key.includes(word))
+  // Tous les mots doivent correspondre à une même ligne. Seul le titre est sélectionnable.
+  const direct = entries.filter(({key}) => matches(key))
+  const related = entries.filter(({key, aliases}) => aliases?.some(matches) && !matches(key))
+  return [...direct, ...related].sort((a,b) => Number(b.key === query) - Number(a.key === query))
 }
 
 export function OrganizationField({value, onChange, error}) {
