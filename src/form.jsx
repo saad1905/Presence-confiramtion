@@ -2,7 +2,7 @@ import {send} from './send.js'
 import React, {useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {EventPage, Icon} from './Event.jsx'
-import {OrganizationField, organizations} from './OrganizationField.jsx'
+import {OrganizationField} from './OrganizationField.jsx'
 
 function Attendance() {
   const [office, setOffice] = useState('')
@@ -24,8 +24,9 @@ function Attendance() {
     const confirmation = event.currentTarget.elements.confirmed
     const confirmed = confirmation.checked
     setMissingConfirmation(!confirmed)
-    if (!organizations.includes(office)) {
-      setError(office.trim() ? 'يرجى اختيار المؤسسة من الاقتراحات' : 'يرجى إدخال اسم المؤسسة')
+    const name = office.trim()
+    if (!/[\p{L}\p{N}]/u.test(name)) {
+      setError('يرجى إدخال اسم المؤسسة')
       input.focus()
       return
     }
@@ -33,8 +34,8 @@ function Attendance() {
     pending.current = true
     setState('sending')
     try {
-      if (request.current?.office !== office) {
-        request.current = {office, id:crypto.randomUUID()}
+      if (request.current?.office !== name) {
+        request.current = {office:name, id:crypto.randomUUID()}
       }
       await send({...request.current, confirmed})
       setState('done')
@@ -51,7 +52,7 @@ function Attendance() {
   return <>
     <div className="intro attendance-intro">
       <h1>تأكيد الحضور / المشاركة</h1>
-      <p>اختر المؤسسة من القائمة أو ابحث عنها بالاسم.</p>
+      <p>اكتب اسم المؤسسة أو اخترها من القائمة.</p>
     </div>
     <form onSubmit={submit} noValidate aria-busy={state === 'sending'}>
       <fieldset disabled={state === 'sending'}>

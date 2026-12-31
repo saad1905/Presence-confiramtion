@@ -13,13 +13,13 @@ La compilation produit les fichiers HTML, CSS et JavaScript. Seul le dossier `di
 
 ## Enregistrement
 
-Le champ « المؤسسة » propose 156 choix dans `src/organizations.json`. Les onze premières rubriques suivent les tableaux détaillés de la liste V2. Les cinq groupes parlementaires présents dans les deux chambres portent le nom de leur chambre et les deux facultés répétées ne figurent qu’une fois. Les deux derniers choix, « جمعيات المجتمع المدني » et « الباحثون والخبراء », sont des intitulés autonomes sans sous-liste. La recherche ignore les voyelles brèves, les variantes de l’alif et la casse des sigles. Seul un intitulé de la liste est envoyé par le formulaire.
+Le champ « المؤسسة » accepte une saisie libre de 180 caractères maximum, avec au moins une lettre ou un chiffre comme dans Apps Script. Les 156 suggestions de `src/organizations.json` sont facultatives. Les onze premières rubriques suivent les tableaux détaillés de la liste V2. La recherche ignore les voyelles brèves, les variantes de l’alif et la casse des sigles.
 
 La personne indique son institution (`office`) et coche la case obligatoire de confirmation (`confirmed`) avant l’envoi. Pour conserver la compatibilité avec le script Google existant, les colonnes nom, prénom et fonction reçoivent la mention « غير مطلوب » (non requis).
 
 La fonction `send` de `src/send.js` appelle l’URL publique Google en POST. Le traitement de la feuille reste dans Apps Script. Il attend les champs `family`, `given`, `office`, `position`, `confirmed` et `id`, puis renvoie un JSON contenant `ok` et le même `id` après enregistrement. L’adresse de la feuille et les identifiants privés restent en dehors du dépôt.
 
-Pour les deux derniers choix, `src/category-keywords.json` regroupe les mots de recherche par ligne du document. Les mots saisis doivent correspondre à une même ligne. Seul le titre de la catégorie est proposé et transmis pour ces entrées. Les mots-clés sont publics dans le site statique. Ne pas y inclure de données personnelles.
+Pour les deux derniers choix, `src/category-keywords.json` regroupe les mots de recherche par ligne du document. Le formulaire transmet le titre de la catégorie si elle est sélectionnée, ou le texte saisi si aucune suggestion n’est sélectionnée. Les mots-clés sont publics dans le site statique. Ne pas y inclure de données personnelles.
 
 ## Programme du jour
 

@@ -11,11 +11,11 @@ function normalize(text) {
 
 const entries = groups.flatMap(({category, names}) =>
   names.map(name => ({category, name, key:normalize(name), aliases:keywords[name]?.map(normalize)})))
-export const organizations = entries.map(entry => entry.name)
+const organizations = entries.map(entry => entry.name)
 
 function suggest(text) {
   const query = normalize(text)
-  if (!query) return text.trim() ? [] : entries
+  if (!query) return text ? [] : entries
   const words = query.split(' ')
   const matches = key => words.every(word => key.includes(word))
   // Tous les mots doivent correspondre à une même ligne. Seul le titre est sélectionnable.
@@ -31,7 +31,7 @@ export function OrganizationField({value, onChange, error}) {
   const [active, setActive] = useState(-1)
   const results = mode === 'all' ? entries : mode === 'filter' ? suggest(value) : []
   const open = results.length > 0
-  const selected = mode === 'closed' && organizations.includes(value)
+  const selected = mode === 'closed' && !!value.trim()
 
   useEffect(() => {
     if (!open) return
@@ -85,10 +85,12 @@ export function OrganizationField({value, onChange, error}) {
       return
     }
     if (!open) return
-    if (event.key === 'Enter') {
+    if (event.key === 'Enter' && active >= 0) {
       event.preventDefault()
-      if (active >= 0 || value.trim()) choose(results[Math.max(0, active)].name)
+      choose(results[active].name)
+      return
     }
+    if (event.key === 'Enter') close()
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
       const next = event.key === 'ArrowDown' ? (active + 1) % results.length
@@ -102,12 +104,12 @@ export function OrganizationField({value, onChange, error}) {
     <div className="organization">
       <div className={'input' + (selected ? ' chosen' : '')}>
         <Icon name="office"/>
-        <input ref={input} id="office" name="office" type="text" required autoComplete="off"
+        <input ref={input} id="office" name="office" type="text" required autoComplete="off" maxLength={180}
           role="combobox" aria-autocomplete="list" aria-expanded={open}
           aria-controls={open ? 'organizations' : undefined}
           aria-activedescendant={open && active >= 0 ? 'organization-'+active : undefined}
           aria-invalid={!!error} aria-describedby={error ? 'office-error' : undefined}
-          placeholder="اختر أو ابحث بالاسم" value={value}
+          placeholder="اسم المؤسسة" value={value}
           onClick={show}
           onChange={event => {
             onChange(event.target.value)
