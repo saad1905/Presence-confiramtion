@@ -40,6 +40,8 @@ label{display:block;font-weight:700;margin-bottom:6px}
 #organizations .category{padding:7px 12px;font-size:13px;font-weight:800;background:#faf5e6;color:#634c0c;border-radius:5px}
 #organizations [role=option]{padding:10px 12px;min-height:46px;font-size:15px;font-weight:600;border-radius:6px;cursor:pointer}
 #organizations [role=option]+[role=option]{border-top:1px solid #f0ecdf}
+#organizations [role=option].standalone{font-weight:750}
+#organizations [role=option]:not(.standalone)+.standalone{border-top:2px solid #e5cf86}
 #organizations [role=option]:hover,#organizations [aria-selected=true]{background:#fff2c4;box-shadow:inset -3px 0 var(--yellow)}
 .attendance-intro p{text-wrap:balance}
 .input svg{color:#886709;position:absolute;right:15px;top:50%;transform:translateY(-50%);pointer-events:none}

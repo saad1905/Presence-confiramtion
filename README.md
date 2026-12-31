@@ -13,7 +13,7 @@ La compilation produit les fichiers HTML, CSS et JavaScript. Seul le dossier `di
 
 ## Enregistrement
 
-Le champ « المؤسسة » affiche les 130 entrées du document Organismes_Maroc_2027, réparties en 17 rubriques dans `src/organizations.json`. Les cinq groupes parlementaires présents dans les deux chambres portent le nom de leur chambre pour distinguer leurs enregistrements. La recherche filtre les intitulés sans tenir compte des voyelles brèves, des variantes de l’alif ou de la casse des sigles. Seul un intitulé de la liste est envoyé par le formulaire.
+Le champ « المؤسسة » propose 156 choix dans `src/organizations.json`. Les onze premières rubriques suivent les tableaux détaillés de la liste V2. Les cinq groupes parlementaires présents dans les deux chambres portent le nom de leur chambre et les deux facultés répétées ne figurent qu’une fois. Les deux derniers choix, « جمعيات المجتمع المدني » et « الباحثون والخبراء », sont des intitulés autonomes sans sous-liste. La recherche ignore les voyelles brèves, les variantes de l’alif et la casse des sigles. Seul un intitulé de la liste est envoyé par le formulaire.
 
 La personne indique son institution (`office`) et coche la case obligatoire de confirmation (`confirmed`) avant l’envoi. Pour conserver la compatibilité avec le script Google existant, les colonnes nom, prénom et fonction reçoivent la mention « غير مطلوب » (non requis).
 

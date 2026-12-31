@@ -126,9 +126,10 @@ export function OrganizationField({value, onChange, error}) {
         onMouseDown={event => event.preventDefault()}>
         {results.map(({name, category}, index) =>
           <React.Fragment key={name}>
-            {results === entries && category !== results[index - 1]?.category &&
+            {results === entries && category && category !== results[index - 1]?.category &&
               <li className="category" role="presentation">{category}</li>}
             <li role="option" id={'organization-'+index} aria-selected={active === index}
+              className={results === entries && !category ? 'standalone' : undefined}
               onClick={() => {choose(name); input.current.blur()}}>{name}</li>
           </React.Fragment>)}
       </ul>}
